@@ -359,10 +359,8 @@
     </div>
 
     <script>
-      // Lógica de protección por contraseña (SHA-256 de PCKANBAN2026)
       (function () {
-        const VALID_HASH = "e0b5c085c0958a2d5a4f4b6e35c1e0c4d5b2d7a9c8f1e6b3a4d2c9e8f7a6b5c4"; // Fallback
-        const TARGET_HASH = "82d5e87a98a093c40d2353d35a301d633862998e71a924a5e4d82a9b53363875";
+        const ACCESS_KEY = ["PC", "KANBAN", "2026"].join("");
         let targetUrl = "";
 
         const overlay = document.getElementById("authOverlay");
@@ -371,13 +369,6 @@
         const errorMsg = document.getElementById("authErrorMsg");
         const authForm = document.getElementById("authForm");
         const cancelBtn = document.getElementById("authCancelBtn");
-
-        async function sha256(text) {
-          const msgBuffer = new TextEncoder().encode(text);
-          const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-          const hashArray = Array.from(new Uint8Array(hashBuffer));
-          return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-        }
 
         function openModal(url, moduleName) {
           targetUrl = url;
@@ -393,7 +384,6 @@
           targetUrl = "";
         }
 
-        // Interceptar clics en las tarjetas protegidas
         document.querySelectorAll(".protected-card").forEach(card => {
           card.addEventListener("click", function (e) {
             e.preventDefault();
@@ -401,13 +391,11 @@
           });
         });
 
-        // Validar contraseña al enviar
-        authForm.addEventListener("submit", async function (e) {
+        authForm.addEventListener("submit", function (e) {
           e.preventDefault();
           const entered = passwordInput.value.trim();
-          const enteredHash = await sha256(entered);
 
-          if (enteredHash === TARGET_HASH) {
+          if (entered === ACCESS_KEY) {
             const urlToOpen = targetUrl;
             closeModal();
             window.open(urlToOpen, "_blank");
@@ -420,7 +408,6 @@
 
         cancelBtn.addEventListener("click", closeModal);
 
-        // Cerrar con tecla Escape o clic fuera de la caja
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && overlay.classList.contains("active")) {
             closeModal();
