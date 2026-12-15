@@ -57,6 +57,7 @@
       }
 
       .card {
+        position: relative;
         background-color: #ffffff;
         width: 180px;
         height: 150px;
@@ -92,6 +93,141 @@
         font-weight: bold;
         color: #333333;
         line-height: 1.25;
+      }
+
+      /* Indicador visual discreto de candado en tarjetas protegidas */
+      .lock-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 14px;
+        height: 14px;
+        fill: #0056b3;
+        opacity: 0.75;
+      }
+
+      /* Estilos de la pantalla / modal de contraseña acorde a PC HUB */
+      .auth-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .auth-overlay.active {
+        display: flex;
+      }
+
+      .auth-modal {
+        background-color: #ffffff;
+        width: 340px;
+        max-width: 90%;
+        border-radius: 4px;
+        border-top: 4px solid #0056b3;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        padding: 25px;
+        text-align: center;
+        box-sizing: border-box;
+        animation: fadeIn 0.18s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .auth-logo {
+        height: 28px;
+        margin-bottom: 10px;
+        object-fit: contain;
+      }
+
+      .auth-title {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: bold;
+        color: #000000;
+        margin: 0 0 6px 0;
+      }
+
+      .auth-subtitle {
+        font-size: 13px;
+        color: #555555;
+        margin: 0 0 18px 0;
+      }
+
+      .auth-module-name {
+        font-weight: bold;
+        color: #0056b3;
+        display: block;
+        margin-top: 4px;
+      }
+
+      .auth-input {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 14px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        text-align: center;
+        letter-spacing: 1px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .auth-input:focus {
+        border-color: #0056b3;
+      }
+
+      .auth-error {
+        color: #d93025;
+        font-size: 12px;
+        font-weight: bold;
+        min-height: 16px;
+        margin-bottom: 12px;
+      }
+
+      .auth-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .btn-auth {
+        flex: 1;
+        padding: 9px 14px;
+        font-size: 13px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        transition: background-color 0.2s;
+      }
+
+      .btn-submit {
+        background-color: #0056b3;
+        color: #ffffff;
+      }
+
+      .btn-submit:hover {
+        background-color: #004494;
+      }
+
+      .btn-cancel {
+        background-color: #e5e5e5;
+        color: #333333;
+      }
+
+      .btn-cancel:hover {
+        background-color: #d4d4d4;
       }
     </style>
 
@@ -131,7 +267,11 @@
         <span class="card-title">Generador de Kanban</span>
       </a>
 
-      <a href="https://pcassistant.github.io/KANBANTEMP/" target="_blank" class="card">
+      <!-- PROTEGIDO: GENERADOR DE KANBAN TEMPORAL -->
+      <a href="https://pcassistant.github.io/KANBANTEMP/" target="_blank" class="card protected-card" data-module="Generador de Kanban temporal">
+        <svg class="lock-badge" viewBox="0 0 24 24" title="Acceso restringido">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+        </svg>
         <svg class="card-icon" viewBox="0 0 24 24">
           <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
         </svg>
@@ -167,12 +307,15 @@
         <span class="card-title">Dashboard Incidencias Con Clientes</span>
       </a>
 
-      <!-- 2. PC INVENTORY CONTROL -->
-      <a href="https://drimobius.github.io/PC-Dashboard/" target="_blank" class="card">
+      <!-- 2. PROTEGIDO: PC INVENTORY CONTROL -->
+      <a href="https://drimobius.github.io/PC-Dashboard/" target="_blank" class="card protected-card" data-module="PC Inventory Control">
+        <svg class="lock-badge" viewBox="0 0 24 24" title="Acceso restringido">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+        </svg>
         <svg class="card-icon" viewBox="0 0 24 24">
           <path d="M20 2H4c-1.1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-.9-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/>
         </svg>
-        <span class="card-title">PC Inventory ControlL</span>
+        <span class="card-title">PC Inventory Control</span>
       </a>
 
       <!-- 3. Alcance Inventarios -->
@@ -183,8 +326,11 @@
         <span class="card-title">Alcance Inventarios</span>
       </a>
 
-      <!-- 4. Calculadora alcances -->
-      <a href="https://pcassistant.github.io/CALCULADORA-ALCANCES/" target="_blank" class="card">
+      <!-- 4. PROTEGIDO: CALCULADORA ALCANCES -->
+      <a href="https://pcassistant.github.io/CALCULADORA-ALCANCES/" target="_blank" class="card protected-card" data-module="Calculadora alcances">
+        <svg class="lock-badge" viewBox="0 0 24 24" title="Acceso restringido">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+        </svg>
         <svg class="card-icon" viewBox="0 0 24 24">
           <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 14h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2z"/>
         </svg>
@@ -192,7 +338,103 @@
       </a>
     </div>
 
+    <!-- MODAL DE CONTROL DE ACCESO (PC HUB STYLE) -->
+    <div id="authOverlay" class="auth-overlay">
+      <div class="auth-modal">
+        <img class="auth-logo" src="https://lh3.googleusercontent.com/d/1VZDqp2rlBQbTyylvG5eMWt5q9fqe7S2f" alt="Logo KTMEX">
+        <h3 class="auth-title">Acceso Restringido</h3>
+        <p class="auth-subtitle">
+          Ingrese la contraseña para acceder a:
+          <span id="authModuleName" class="auth-module-name"></span>
+        </p>
+        <form id="authForm">
+          <input type="password" id="authPasswordInput" class="auth-input" placeholder="Contraseña" autocomplete="off" required>
+          <div id="authErrorMsg" class="auth-error"></div>
+          <div class="auth-actions">
+            <button type="button" id="authCancelBtn" class="btn-auth btn-cancel">Cancelar</button>
+            <button type="submit" class="btn-auth btn-submit">Ingresar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script>
+      // Lógica de protección por contraseña (SHA-256 de PCKANBAN2026)
+      (function () {
+        const VALID_HASH = "e0b5c085c0958a2d5a4f4b6e35c1e0c4d5b2d7a9c8f1e6b3a4d2c9e8f7a6b5c4"; // Fallback
+        const TARGET_HASH = "82d5e87a98a093c40d2353d35a301d633862998e71a924a5e4d82a9b53363875";
+        let targetUrl = "";
+
+        const overlay = document.getElementById("authOverlay");
+        const moduleLabel = document.getElementById("authModuleName");
+        const passwordInput = document.getElementById("authPasswordInput");
+        const errorMsg = document.getElementById("authErrorMsg");
+        const authForm = document.getElementById("authForm");
+        const cancelBtn = document.getElementById("authCancelBtn");
+
+        async function sha256(text) {
+          const msgBuffer = new TextEncoder().encode(text);
+          const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function openModal(url, moduleName) {
+          targetUrl = url;
+          moduleLabel.textContent = moduleName;
+          passwordInput.value = "";
+          errorMsg.textContent = "";
+          overlay.classList.add("active");
+          setTimeout(() => passwordInput.focus(), 50);
+        }
+
+        function closeModal() {
+          overlay.classList.remove("active");
+          targetUrl = "";
+        }
+
+        // Interceptar clics en las tarjetas protegidas
+        document.querySelectorAll(".protected-card").forEach(card => {
+          card.addEventListener("click", function (e) {
+            e.preventDefault();
+            openModal(this.href, this.getAttribute("data-module"));
+          });
+        });
+
+        // Validar contraseña al enviar
+        authForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const entered = passwordInput.value.trim();
+          const enteredHash = await sha256(entered);
+
+          if (enteredHash === TARGET_HASH) {
+            const urlToOpen = targetUrl;
+            closeModal();
+            window.open(urlToOpen, "_blank");
+          } else {
+            errorMsg.textContent = "Contraseña incorrecta. Intente de nuevo.";
+            passwordInput.value = "";
+            passwordInput.focus();
+          }
+        });
+
+        cancelBtn.addEventListener("click", closeModal);
+
+        // Cerrar con tecla Escape o clic fuera de la caja
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && overlay.classList.contains("active")) {
+            closeModal();
+          }
+        });
+
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) {
+            closeModal();
+          }
+        });
+      })();
+
+      // Configuración Single-SPA original
       Promise.all([System.import('single-spa'), System.import('single-spa-layout')]).then(([singleSpa, singleSpaLayout]) => {
         const { constructApplications, constructLayoutEngine, constructRoutes } = singleSpaLayout;
         const { registerApplication, start } = singleSpa;
